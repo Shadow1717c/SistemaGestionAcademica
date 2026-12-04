@@ -3,6 +3,7 @@ package Presentacion;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -11,7 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.border.EmptyBorder;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import Logica.Docente;
 
@@ -23,84 +24,119 @@ public class pDocente extends JFrame {
     private JTextField txtCi;
     private JTextField txtEspecialidad;
     private JTextField txtBuscar;
+    private JLabel lblTotal;
     private JTable tabla;
     private DefaultTableModel modelo;
     private int idSeleccionado = 0;
 
     public pDocente() {
-        setTitle("Gestion de Docentes");
+        setTitle("Gestion de Docentes - Nivel Secundaria");
         setResizable(false);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setBounds(100, 100, 720, 480);
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
+        setBounds(100, 100, 820, 560);
+        contentPane = new JPanel(null);
+        contentPane.setBackground(TemaUI.FONDO);
         setContentPane(contentPane);
-        contentPane.setLayout(null);
+
+        JButton btnAyuda = new JButton("? Ayuda");
+        btnAyuda.addActionListener(e -> mostrarAyuda());
+        contentPane.add(TemaUI.crearEncabezado(
+                "GESTION DE DOCENTES",
+                "Administracion del plantel docente y especialidades de Secundaria",
+                820, btnAyuda));
+
+        JPanel panelForm = new JPanel(null);
+        panelForm.setBackground(TemaUI.TARJETA);
+        panelForm.setBorder(BorderFactory.createLineBorder(TemaUI.GRIS_CLARO, 1));
+        panelForm.setBounds(20, 75, 765, 145);
+        contentPane.add(panelForm);
 
         JLabel lblNombre = new JLabel("Nombre:");
-        lblNombre.setBounds(20, 20, 80, 20);
-        contentPane.add(lblNombre);
+        lblNombre.setFont(TemaUI.FUENTE_LABEL);
+        lblNombre.setBounds(15, 16, 80, 22);
+        panelForm.add(lblNombre);
 
         txtNombre = new JTextField();
-        txtNombre.setBounds(100, 20, 180, 22);
-        contentPane.add(txtNombre);
+        txtNombre.setFont(TemaUI.FUENTE_TEXTO);
+        txtNombre.setBounds(105, 15, 235, 26);
+        panelForm.add(txtNombre);
 
         JLabel lblApellido = new JLabel("Apellido:");
-        lblApellido.setBounds(310, 20, 80, 20);
-        contentPane.add(lblApellido);
+        lblApellido.setFont(TemaUI.FUENTE_LABEL);
+        lblApellido.setBounds(370, 16, 80, 22);
+        panelForm.add(lblApellido);
 
         txtApellido = new JTextField();
-        txtApellido.setBounds(400, 20, 180, 22);
-        contentPane.add(txtApellido);
+        txtApellido.setFont(TemaUI.FUENTE_TEXTO);
+        txtApellido.setBounds(465, 15, 280, 26);
+        panelForm.add(txtApellido);
 
         JLabel lblCi = new JLabel("CI:");
-        lblCi.setBounds(20, 55, 80, 20);
-        contentPane.add(lblCi);
+        lblCi.setFont(TemaUI.FUENTE_LABEL);
+        lblCi.setBounds(15, 56, 80, 22);
+        panelForm.add(lblCi);
 
         txtCi = new JTextField();
-        txtCi.setBounds(100, 55, 180, 22);
-        contentPane.add(txtCi);
+        txtCi.setFont(TemaUI.FUENTE_TEXTO);
+        txtCi.setBounds(105, 55, 235, 26);
+        panelForm.add(txtCi);
 
         JLabel lblEsp = new JLabel("Especialidad:");
-        lblEsp.setBounds(310, 55, 90, 20);
-        contentPane.add(lblEsp);
+        lblEsp.setFont(TemaUI.FUENTE_LABEL);
+        lblEsp.setBounds(370, 56, 90, 22);
+        panelForm.add(lblEsp);
 
         txtEspecialidad = new JTextField();
-        txtEspecialidad.setBounds(400, 55, 180, 22);
-        contentPane.add(txtEspecialidad);
+        txtEspecialidad.setFont(TemaUI.FUENTE_TEXTO);
+        txtEspecialidad.setBounds(465, 55, 280, 26);
+        panelForm.add(txtEspecialidad);
 
         JButton btnGuardar = new JButton("Guardar");
-        btnGuardar.setBounds(20, 95, 100, 25);
+        TemaUI.estiloBoton(btnGuardar, TemaUI.EXITO);
+        btnGuardar.setBounds(15, 100, 110, 30);
         btnGuardar.addActionListener(e -> guardarDocente());
-        contentPane.add(btnGuardar);
+        panelForm.add(btnGuardar);
 
         JButton btnActualizar = new JButton("Actualizar");
-        btnActualizar.setBounds(130, 95, 105, 25);
+        TemaUI.estiloBoton(btnActualizar, TemaUI.SECUNDARIO);
+        btnActualizar.setBounds(135, 100, 115, 30);
         btnActualizar.addActionListener(e -> actualizarDocente());
-        contentPane.add(btnActualizar);
+        panelForm.add(btnActualizar);
 
         JButton btnEliminar = new JButton("Eliminar");
-        btnEliminar.setBounds(245, 95, 100, 25);
+        TemaUI.estiloBoton(btnEliminar, TemaUI.PELIGRO);
+        btnEliminar.setBounds(260, 100, 110, 30);
         btnEliminar.addActionListener(e -> eliminarDocente());
-        contentPane.add(btnEliminar);
+        panelForm.add(btnEliminar);
 
         JButton btnLimpiar = new JButton("Limpiar");
-        btnLimpiar.setBounds(355, 95, 95, 25);
+        TemaUI.estiloBoton(btnLimpiar, TemaUI.NEUTRO);
+        btnLimpiar.setBounds(380, 100, 100, 30);
         btnLimpiar.addActionListener(e -> limpiarCampos());
-        contentPane.add(btnLimpiar);
+        panelForm.add(btnLimpiar);
 
-        JLabel lblBuscar = new JLabel("Buscar:");
-        lblBuscar.setBounds(20, 140, 60, 20);
+        JLabel lblBuscar = new JLabel("Buscar (Nombre/Especialidad):");
+        lblBuscar.setFont(TemaUI.FUENTE_LABEL);
+        lblBuscar.setBounds(20, 236, 190, 22);
         contentPane.add(lblBuscar);
 
         txtBuscar = new JTextField();
-        txtBuscar.setBounds(80, 140, 220, 22);
+        txtBuscar.setFont(TemaUI.FUENTE_TEXTO);
+        txtBuscar.setBounds(215, 234, 220, 26);
         contentPane.add(txtBuscar);
 
-        JButton btnBuscar = new JButton("Filtrar");
-        btnBuscar.setBounds(310, 139, 90, 24);
+        JButton btnBuscar = new JButton("Buscar");
+        TemaUI.estiloBoton(btnBuscar, TemaUI.SECUNDARIO);
+        btnBuscar.setBounds(445, 234, 95, 26);
         btnBuscar.addActionListener(e -> cargarTabla(txtBuscar.getText().trim()));
         contentPane.add(btnBuscar);
+
+        lblTotal = new JLabel("Total docentes: 0");
+        lblTotal.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblTotal.setFont(TemaUI.FUENTE_LABEL);
+        lblTotal.setForeground(TemaUI.PRIMARIO);
+        lblTotal.setBounds(560, 236, 225, 22);
+        contentPane.add(lblTotal);
 
         modelo = new DefaultTableModel(new Object[] { "ID", "Nombre", "Apellido", "CI", "Especialidad" }, 0) {
             private static final long serialVersionUID = 1L;
@@ -111,6 +147,7 @@ public class pDocente extends JFrame {
         };
 
         tabla = new JTable(modelo);
+        TemaUI.estiloTabla(tabla);
         tabla.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -126,7 +163,7 @@ public class pDocente extends JFrame {
         });
 
         JScrollPane scroll = new JScrollPane(tabla);
-        scroll.setBounds(20, 175, 665, 245);
+        scroll.setBounds(20, 272, 765, 235);
         contentPane.add(scroll);
 
         cargarTabla("");
@@ -145,6 +182,7 @@ public class pDocente extends JFrame {
                 item.getEspecialidad()
             });
         }
+        lblTotal.setText("Total mostrados: " + lista.size());
     }
 
     private void guardarDocente() {
@@ -159,7 +197,7 @@ public class pDocente extends JFrame {
                 limpiarCampos();
                 cargarTabla("");
             } else {
-                JOptionPane.showMessageDialog(this, "No se pudo registrar. Verifique el CI.");
+                JOptionPane.showMessageDialog(this, "No se pudo registrar. Verifique que el CI no este duplicado.");
             }
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Validacion", JOptionPane.WARNING_MESSAGE);
@@ -187,13 +225,17 @@ public class pDocente extends JFrame {
             JOptionPane.showMessageDialog(this, "Seleccione un docente de la tabla.");
             return;
         }
-        Docente doc = new Docente();
-        if (doc.eliminar(idSeleccionado)) {
-            JOptionPane.showMessageDialog(this, "Docente eliminado.");
-            limpiarCampos();
-            cargarTabla("");
-        } else {
-            JOptionPane.showMessageDialog(this, "Error al eliminar docente.");
+        int confirm = JOptionPane.showConfirmDialog(this, "¿Eliminar al docente seleccionado?",
+                "Confirmar", JOptionPane.YES_NO_OPTION);
+        if (confirm == JOptionPane.YES_OPTION) {
+            Docente doc = new Docente();
+            if (doc.eliminar(idSeleccionado)) {
+                JOptionPane.showMessageDialog(this, "Docente eliminado.");
+                limpiarCampos();
+                cargarTabla("");
+            } else {
+                JOptionPane.showMessageDialog(this, "Error al eliminar docente.");
+            }
         }
     }
 
@@ -203,5 +245,13 @@ public class pDocente extends JFrame {
         txtApellido.setText("");
         txtCi.setText("");
         txtEspecialidad.setText("");
+    }
+
+    private void mostrarAyuda() {
+        String msg = "AYUDA - GESTION DE DOCENTES:\n\n"
+                + "- Para registrar: ingrese Nombre, Apellido, CI y Especialidad, luego presione Guardar.\n"
+                + "- Para actualizar o eliminar: haga clic en una fila de la tabla para cargar los datos.\n"
+                + "- Use el buscador para filtrar docentes por nombre, apellido o especialidad.";
+        JOptionPane.showMessageDialog(this, msg, "Ayuda - Docentes", JOptionPane.INFORMATION_MESSAGE);
     }
 }
