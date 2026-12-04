@@ -39,15 +39,23 @@ public class daoEstudiante {
     }
 
     public ArrayList<Estudiante> listar(String filtro) {
+        return listarPorGradoYFiltro(filtro, "");
+    }
+
+    public ArrayList<Estudiante> listarPorGradoYFiltro(String texto, String grado) {
         ArrayList<Estudiante> lista = new ArrayList<>();
-        String sql = "SELECT * FROM estudiante WHERE nombre LIKE ? OR apellido LIKE ? OR ci LIKE ? OR grado LIKE ? ORDER BY grado, apellido";
+        String sql = "SELECT * FROM estudiante "
+                   + "WHERE (nombre LIKE ? OR apellido LIKE ? OR ci LIKE ?) "
+                   + "AND (? = '' OR grado = ?) "
+                   + "ORDER BY grado, apellido";
         dConexion con = new dConexion();
         try (Connection c = con.conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
-            String dato = "%" + filtro + "%";
+            String dato = "%" + texto + "%";
             ps.setString(1, dato);
             ps.setString(2, dato);
             ps.setString(3, dato);
-            ps.setString(4, dato);
+            ps.setString(4, grado);
+            ps.setString(5, grado);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Estudiante est = new Estudiante(

@@ -70,6 +70,11 @@ public class Estudiante extends Persona {
         return dao.listar(filtro);
     }
 
+    public ArrayList<Estudiante> listarPorGradoYFiltro(String texto, String grado) {
+        daoEstudiante dao = new daoEstudiante();
+        return dao.listarPorGradoYFiltro(texto, grado);
+    }
+
     public boolean respaldarBinario() {
         daoEstudiante dao = new daoEstudiante();
         dArchivoBinario bin = new dArchivoBinario();
