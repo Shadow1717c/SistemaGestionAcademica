@@ -18,6 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
+import javax.swing.ImageIcon;
 
 public class pInicio extends JFrame {
     private static final long serialVersionUID = 1L;
@@ -82,24 +83,28 @@ public class pInicio extends JFrame {
         tarjeta.add(lblMenu);
 
         JButton btnEstudiantes = new JButton("Gestion de Estudiantes");
+        btnEstudiantes.setIcon(new ImageIcon("C:\\Users\\HP VICTUS\\Downloads\\png\\001-estudiantes.png"));
         TemaUI.estiloBoton(btnEstudiantes, TemaUI.SECUNDARIO);
         btnEstudiantes.setBounds(35, 60, 200, 48);
         btnEstudiantes.addActionListener(e -> abrirEstudiantes());
         tarjeta.add(btnEstudiantes);
 
         JButton btnDocentes = new JButton("Gestion de Docentes");
+        btnDocentes.setIcon(new ImageIcon("C:\\Users\\HP VICTUS\\Downloads\\png\\004-profesor.png"));
         TemaUI.estiloBoton(btnDocentes, TemaUI.SECUNDARIO);
         btnDocentes.setBounds(260, 60, 200, 48);
         btnDocentes.addActionListener(e -> abrirDocentes());
         tarjeta.add(btnDocentes);
 
         JButton btnMaterias = new JButton("Gestion de Materias");
+        btnMaterias.setIcon(new ImageIcon("C:\\Users\\HP VICTUS\\Downloads\\png\\002-biblioteca.png"));
         TemaUI.estiloBoton(btnMaterias, TemaUI.SECUNDARIO);
         btnMaterias.setBounds(35, 125, 200, 48);
         btnMaterias.addActionListener(e -> abrirMaterias());
         tarjeta.add(btnMaterias);
 
         JButton btnCalificaciones = new JButton("Registro de Notas");
+        btnCalificaciones.setIcon(new ImageIcon("C:\\Users\\HP VICTUS\\Downloads\\png\\003-boleta-de-calificaciones.png"));
         TemaUI.estiloBoton(btnCalificaciones, TemaUI.SECUNDARIO);
         btnCalificaciones.setBounds(260, 125, 200, 48);
         btnCalificaciones.addActionListener(e -> abrirCalificaciones());
