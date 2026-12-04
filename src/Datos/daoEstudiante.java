@@ -40,13 +40,14 @@ public class daoEstudiante {
 
     public ArrayList<Estudiante> listar(String filtro) {
         ArrayList<Estudiante> lista = new ArrayList<>();
-        String sql = "SELECT * FROM estudiante WHERE nombre LIKE ? OR apellido LIKE ? OR ci LIKE ?";
+        String sql = "SELECT * FROM estudiante WHERE nombre LIKE ? OR apellido LIKE ? OR ci LIKE ? OR grado LIKE ? ORDER BY grado, apellido";
         dConexion con = new dConexion();
         try (Connection c = con.conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
             String dato = "%" + filtro + "%";
             ps.setString(1, dato);
             ps.setString(2, dato);
             ps.setString(3, dato);
+            ps.setString(4, dato);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Estudiante est = new Estudiante(
